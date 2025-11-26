@@ -30,7 +30,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Card className="group flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-lg dark:border-neutral-700 dark:hover:shadow-primary/20">
+    <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 ease-in-out hover:!shadow-xl hover:-translate-y-2 dark:border-neutral-700 dark:hover:shadow-primary/20">
       <Link href={`/projects/${project.id}`} className="flex flex-col flex-grow">
         <CardHeader>
           <div className="relative aspect-video w-full overflow-hidden rounded-lg">

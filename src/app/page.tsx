@@ -1,14 +1,29 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { aboutData } from '@/lib/data';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import Link from 'next/link';
 import { ProjectCard } from '@/components/project-card';
 import { projects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { skills } from '@/lib/data';
 import { AnimatedHeadline } from '@/components/animated-headline';
+import { MotionDiv, MotionSection } from '@/components/motion';
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0 },
+};
+
+const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+        opacity: 1,
+        transition: {
+            staggerChildren: 0.1,
+        },
+    },
+};
 
 export default function Home() {
   return (
@@ -17,7 +32,12 @@ export default function Home() {
         id="home"
         className="flex min-h-[calc(100vh-8rem)] flex-col items-center justify-center text-center"
       >
-        <div className="space-y-6">
+        <MotionDiv
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+          className="space-y-6"
+        >
           <Avatar className="mx-auto h-32 w-32 shadow-lg">
             <AvatarImage src={aboutData.avatar} alt={aboutData.name} />
             <AvatarFallback>{aboutData.name.charAt(0)}</AvatarFallback>
@@ -37,62 +57,106 @@ export default function Home() {
               <Link href="#about">About Me</Link>
             </Button>
           </div>
-        </div>
-        <div className="absolute bottom-12 animate-bounce">
-          <ArrowDown className="h-6 w-6 text-muted-foreground" />
-        </div>
+        </MotionDiv>
+        <MotionDiv 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 0.5, ease: 'easeInOut' }}
+          className="absolute bottom-12"
+        >
+          <div className="animate-bounce">
+            <ArrowDown className="h-6 w-6 text-muted-foreground" />
+          </div>
+        </MotionDiv>
       </section>
 
-      <section id="projects" className="py-16 md:py-24">
+      <MotionSection
+        id="projects"
+        className="py-16 md:py-24"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="text-center mb-12">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">Featured Projects</h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">A selection of projects that showcase my skills and passion for development.</p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <MotionDiv
+          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
           {projects.slice(0, 3).map((project) => (
-            <ProjectCard key={project.id} project={project} />
+            <MotionDiv key={project.id} variants={cardVariants}>
+              <ProjectCard project={project} />
+            </MotionDiv>
           ))}
-        </div>
+        </MotionDiv>
          <div className="mt-12 text-center">
           <Button asChild size="lg" variant="outline">
             <Link href="/projects">View All Projects</Link>
           </Button>
         </div>
-      </section>
+      </MotionSection>
 
-      <section id="skills" className="py-16 md:py-24">
+      <MotionSection 
+        id="skills"
+        className="py-16 md:py-24"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="mb-12 text-center">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">My Toolbox</h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">The technologies and tools I use to bring ideas to life.</p>
         </div>
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <MotionDiv
+          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
             {skills.map((category) => (
-            <Card key={category.name} className="neumorphism-card">
-                <CardHeader className="flex flex-row items-center gap-4">
-                <category.icon className="h-8 w-8 text-primary" />
-                <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                <ul className="space-y-3">
-                    {category.skills.map((skill) => (
-                    <li key={skill.name} className="flex items-center gap-3">
-                        <skill.icon className="h-5 w-5 text-muted-foreground" />
-                        <span className="text-foreground/90">{skill.name}</span>
-                    </li>
-                    ))}
-                </ul>
-                </CardContent>
-            </Card>
+            <MotionDiv key={category.name} variants={cardVariants}>
+              <Card className="group flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:!shadow-xl hover:-translate-y-2 dark:border-neutral-700 dark:hover:shadow-primary/20">
+                  <CardHeader className="flex flex-row items-center gap-4">
+                  <category.icon className="h-8 w-8 text-primary transition-transform duration-300 group-hover:scale-125" />
+                  <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                  <ul className="space-y-3">
+                      {category.skills.map((skill) => (
+                      <li key={skill.name} className="flex items-center gap-3">
+                          <skill.icon className="h-5 w-5 text-muted-foreground" />
+                          <span className="text-foreground/90">{skill.name}</span>
+                      </li>
+                      ))}
+                  </ul>
+                  </CardContent>
+              </Card>
+            </MotionDiv>
             ))}
-        </div>
+        </MotionDiv>
         <div className="mt-12 text-center">
             <Button asChild size="lg" variant="outline">
                 <Link href="/skills">See All Skills</Link>
             </Button>
         </div>
-      </section>
+      </MotionSection>
 
-      <section id="about" className="py-16 md:py-24">
+      <MotionSection
+        id="about"
+        className="py-16 md:py-24"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5 }}
+      >
         <div className="mx-auto max-w-3xl space-y-8 text-center">
           <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">About Me</h2>
           <div className="space-y-4 text-left text-lg text-muted-foreground">
@@ -118,7 +182,7 @@ export default function Home() {
               </Button>
           </div>
         </div>
-      </section>
+      </MotionSection>
     </div>
   );
 }
