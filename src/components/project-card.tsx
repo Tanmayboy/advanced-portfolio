@@ -10,14 +10,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Code, ExternalLink, Github, Zap } from 'lucide-react';
+import { Code, ExternalLink, Github } from 'lucide-react';
 import { CodePreview } from './code-preview';
 
 type Project = {
     id: string;
     title: string;
     description: string;
-    roi: string;
     tech: string[];
     liveUrl: string;
     githubUrl: string;
@@ -54,13 +53,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
               {item}
             </Badge>
           ))}
-        </div>
-        <div className="flex items-start gap-3 rounded-lg border border-dashed border-primary/50 bg-primary/10 p-4">
-          <Zap className="h-6 w-6 flex-shrink-0 text-primary" />
-          <div>
-            <h4 className="font-semibold text-primary">Impact & ROI</h4>
-            <p className="text-sm text-primary-foreground/80">{project.roi}</p>
-          </div>
         </div>
       </CardContent>
       <CardFooter className="flex justify-between">
