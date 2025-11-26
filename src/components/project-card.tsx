@@ -34,17 +34,23 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 ease-in-out hover:!shadow-xl hover:-translate-y-2 dark:border-neutral-700 dark:hover:shadow-primary/20">
       <Link href={`/projects/${project.id}`} className="flex flex-col flex-grow">
         <CardHeader>
-          <GlareHover borderRadius='var(--radius)' className="overflow-hidden">
-            <div className="relative aspect-video w-full">
-                <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={project.imageHint}
-                />
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                <GlareHover
+                    glareColor="#ffffff"
+                    glareOpacity={0.1}
+                    glareSize={500}
+                    borderRadius='var(--radius)'
+                    className="h-full w-full"
+                >
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={project.imageHint}
+                    />
+                </GlareHover>
             </div>
-          </GlareHover>
         </CardHeader>
         <CardContent className="flex-grow space-y-4">
           <CardTitle className="font-headline text-2xl group-hover:text-primary">{project.title}</CardTitle>
