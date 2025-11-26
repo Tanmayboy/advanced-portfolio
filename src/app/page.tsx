@@ -7,6 +7,7 @@ import { ProjectCard } from '@/components/project-card';
 import { projects } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { skills } from '@/lib/data';
+import { AnimatedHeadline } from '@/components/animated-headline';
 
 
 export default function Home() {
@@ -24,9 +25,7 @@ export default function Home() {
           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
             {aboutData.name}
           </h1>
-          <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
-            {aboutData.title}
-          </p>
+          <AnimatedHeadline />
           <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
             {aboutData.bioShort}
           </p>
