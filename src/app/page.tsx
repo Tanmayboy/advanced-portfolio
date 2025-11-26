@@ -1,7 +1,7 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { aboutData } from '@/lib/data';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { ProjectCard } from '@/components/project-card';
 import { projects } from '@/lib/data';
@@ -43,7 +43,9 @@ export default function Home() {
             <AvatarFallback>{aboutData.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-            {aboutData.name}
+            <span className="bg-gradient-to-r from-primary to-fuchsia-500 bg-clip-text text-transparent">
+              {aboutData.name}
+            </span>
           </h1>
           <AnimatedHeadline />
           <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
@@ -186,3 +188,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
