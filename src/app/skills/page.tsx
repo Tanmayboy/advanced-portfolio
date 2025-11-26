@@ -10,7 +10,7 @@ export default function SkillsPage() {
       </div>
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         {skills.map((category) => (
-          <Card key={category.name} className="flex flex-col shadow-lg transition-shadow duration-300 hover:shadow-xl">
+          <Card key={category.name} className="flex flex-col transition-all duration-300 ease-in-out hover:shadow-lg dark:border-neutral-700 dark:hover:shadow-primary/20">
             <CardHeader className="flex flex-row items-center gap-4">
               <category.icon className="h-8 w-8 text-primary" />
               <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>

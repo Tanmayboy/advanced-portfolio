@@ -1,8 +1,13 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { aboutData, projects } from '@/lib/data';
+import { aboutData } from '@/lib/data';
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
+import { ProjectCard } from '@/components/project-card';
+import { projects } from '@/lib/data';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { skills } from '@/lib/data';
+
 
 export default function Home() {
   return (
@@ -36,6 +41,55 @@ export default function Home() {
         </div>
         <div className="absolute bottom-12 animate-bounce">
           <ArrowDown className="h-6 w-6 text-muted-foreground" />
+        </div>
+      </section>
+
+      <section id="projects" className="py-16 md:py-24">
+        <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">Featured Projects</h2>
+            <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">A selection of projects that showcase my skills and passion for development.</p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {projects.slice(0, 3).map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+         <div className="mt-12 text-center">
+          <Button asChild size="lg" variant="outline">
+            <Link href="/projects">View All Projects</Link>
+          </Button>
+        </div>
+      </section>
+
+      <section id="skills" className="py-16 md:py-24">
+        <div className="mb-12 text-center">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl">My Toolbox</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">The technologies and tools I use to bring ideas to life.</p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {skills.map((category) => (
+            <Card key={category.name} className="neumorphism-card">
+                <CardHeader className="flex flex-row items-center gap-4">
+                <category.icon className="h-8 w-8 text-primary" />
+                <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                <ul className="space-y-3">
+                    {category.skills.map((skill) => (
+                    <li key={skill.name} className="flex items-center gap-3">
+                        <skill.icon className="h-5 w-5 text-muted-foreground" />
+                        <span className="text-foreground/90">{skill.name}</span>
+                    </li>
+                    ))}
+                </ul>
+                </CardContent>
+            </Card>
+            ))}
+        </div>
+        <div className="mt-12 text-center">
+            <Button asChild size="lg" variant="outline">
+                <Link href="/skills">See All Skills</Link>
+            </Button>
         </div>
       </section>
 

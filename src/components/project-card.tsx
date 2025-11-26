@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Code, ExternalLink, Github, Zap } from 'lucide-react';
 import { CodePreview } from './code-preview';
 
@@ -32,13 +32,9 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <Card className="flex flex-col overflow-hidden shadow-lg transition-shadow duration-300 hover:shadow-xl">
+    <Card className="group flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-lg dark:border-neutral-700 dark:hover:shadow-primary/20">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
-        <CardDescription>{project.description}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-grow space-y-4">
-        <div className="relative aspect-video w-full overflow-hidden rounded-md">
+        <div className="relative aspect-video w-full overflow-hidden rounded-lg">
             <Image
                 src={project.image}
                 alt={project.title}
@@ -47,6 +43,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 data-ai-hint={project.imageHint}
             />
         </div>
+      </CardHeader>
+      <CardContent className="flex-grow space-y-4">
+        <CardTitle className="font-headline text-2xl group-hover:text-primary">{project.title}</CardTitle>
+        <CardDescription>{project.description}</CardDescription>
+        
         <div className="flex flex-wrap gap-2">
           {project.tech.map((item) => (
             <Badge key={item} variant="secondary">
@@ -54,9 +55,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </Badge>
           ))}
         </div>
-        <div className="flex items-start gap-2 rounded-md border border-dashed border-primary/50 bg-primary/10 p-3">
-          <Zap className="h-5 w-5 flex-shrink-0 text-primary" />
-          <p className="text-sm text-primary-foreground/80">{project.roi}</p>
+        <div className="flex items-start gap-3 rounded-lg border border-dashed border-primary/50 bg-primary/10 p-4">
+          <Zap className="h-6 w-6 flex-shrink-0 text-primary" />
+          <div>
+            <h4 className="font-semibold text-primary">Impact & ROI</h4>
+            <p className="text-sm text-primary-foreground/80">{project.roi}</p>
+          </div>
         </div>
       </CardContent>
       <CardFooter className="flex justify-between">
@@ -78,9 +82,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <Code className="mr-2 h-4 w-4" /> Preview
             </Button>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-3xl">
             <DialogHeader>
               <DialogTitle>Code Snippet: {project.title}</DialogTitle>
+              <DialogDescription>
+                A glimpse into the project's codebase.
+              </DialogDescription>
             </DialogHeader>
             <CodePreview code={project.codeSnippet} />
           </DialogContent>
