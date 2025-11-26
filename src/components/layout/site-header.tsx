@@ -3,9 +3,15 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Code, Menu, Mountain } from 'lucide-react';
+import { Code, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 import { mainNav } from '@/lib/data';
@@ -13,6 +19,11 @@ import { mainNav } from '@/lib/data';
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
+  const isActive = (href: string) => {
+    // Handle exact match for homepage, and startsWith for other pages.
+    return href === '/' ? pathname === href : pathname.startsWith(href);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -28,7 +39,9 @@ export function SiteHeader() {
               href={item.href}
               className={cn(
                 'transition-colors hover:text-foreground/80',
-                pathname === item.href ? 'text-foreground' : 'text-foreground/60'
+                isActive(item.href)
+                  ? 'text-foreground'
+                  : 'text-foreground/60'
               )}
             >
               {item.title}
@@ -64,7 +77,9 @@ export function SiteHeader() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
                       'transition-colors hover:text-foreground',
-                      pathname === item.href ? 'text-foreground' : 'text-foreground/60'
+                      isActive(item.href)
+                        ? 'text-foreground'
+                        : 'text-foreground/60'
                     )}
                   >
                     {item.title}
