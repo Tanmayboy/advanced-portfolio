@@ -1,58 +1,111 @@
 'use client';
 
 import React, { useRef } from 'react';
-import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
-import { cn } from '@/lib/utils';
+import { motion } from 'framer-motion';
 
-interface GlareHoverProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
+interface GlareHoverProps {
+  width?: string;
+  height?: string;
+  background?: string;
+  borderRadius?: string;
+  borderColor?: string;
+  children?: React.ReactNode;
+  glareColor?: string;
+  glareOpacity?: number;
+  glareAngle?: number;
+  glareSize?: number;
+  transitionDuration?: number;
+  playOnce?: boolean;
   className?: string;
+  style?: React.CSSProperties;
 }
 
-export const GlareHover = ({ children, className, ...props }: GlareHoverProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const springConfig = { damping: 25, stiffness: 200 };
-  const glareX = useSpring(0, springConfig);
-  const glareY = useSpring(0, springConfig);
-
-  function handleMouseMove(event: React.MouseEvent<HTMLDivElement>) {
-    if (!ref.current) return;
-
-    const rect = ref.current.getBoundingClientRect();
-
-    mouseX.set(event.clientX - rect.left);
-    mouseY.set(event.clientY - rect.top);
-    glareX.set(event.clientX - rect.left);
-    glareY.set(event.clientY - rect.top);
+const GlareHover: React.FC<GlareHoverProps> = ({
+  width = '100%',
+  height = '100%',
+  background = 'transparent',
+  borderRadius = '0px',
+  borderColor = 'transparent',
+  children,
+  glareColor = '#ffffff',
+  glareOpacity = 0.1,
+  glareAngle = -45,
+  glareSize = 500,
+  transitionDuration = 300,
+  playOnce = false,
+  className = '',
+  style = {}
+}) => {
+  const hex = glareColor.replace('#', '');
+  let rgba = glareColor;
+  if (/^[\dA-Fa-f]{6}$/.test(hex)) {
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    rgba = `rgba(${r}, ${g}, ${b}, ${glareOpacity})`;
+  } else if (/^[\dA-Fa-f]{3}$/.test(hex)) {
+    const r = parseInt(hex[0] + hex[0], 16);
+    const g = parseInt(hex[1] + hex[1], 16);
+    const b = parseInt(hex[2] + hex[2], 16);
+    rgba = `rgba(${r}, ${g}, ${b}, ${glareOpacity})`;
   }
 
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+
+  const animateIn = () => {
+    const el = overlayRef.current;
+    if (!el) return;
+
+    el.style.transition = 'none';
+    el.style.backgroundPosition = '-100% -100%, 0 0';
+    el.style.transition = `${transitionDuration}ms ease`;
+    el.style.backgroundPosition = '100% 100%, 0 0';
+  };
+
+  const animateOut = () => {
+    const el = overlayRef.current;
+    if (!el) return;
+
+    if (playOnce) {
+      el.style.transition = 'none';
+      el.style.backgroundPosition = '-100% -100%, 0 0';
+    } else {
+      el.style.transition = `${transitionDuration}ms ease`;
+      el.style.backgroundPosition = '-100% -100%, 0 0';
+    }
+  };
+
+  const overlayStyle: React.CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    background: `linear-gradient(${glareAngle}deg,
+        hsla(0,0%,0%,0) 40%,
+        ${rgba} 50%,
+        hsla(0,0%,0%,0) 60%)`,
+    backgroundSize: `${glareSize}% ${glareSize}%, 100% 100%`,
+    backgroundRepeat: 'no-repeat',
+    backgroundPosition: '-100% -100%, 0 0',
+    pointerEvents: 'none'
+  };
+
   return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMouseMove}
-      className={cn('group relative w-full overflow-hidden', className)}
+    <div
+      className={`relative grid place-items-center overflow-hidden group ${className}`}
       style={{
-        transformStyle: 'preserve-3d',
+        width,
+        height,
+        background,
+        borderRadius,
+        borderColor,
+        ...style
       }}
-      {...props}
+      onMouseEnter={animateIn}
+      onMouseLeave={animateOut}
     >
       {children}
-      <motion.div
-        className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              250px circle at ${mouseX}px ${mouseY}px,
-              rgba(255, 255, 255, 0.15),
-              transparent 80%
-            )
-          `,
-        }}
-      />
-    </motion.div>
+      <div ref={overlayRef} style={overlayStyle} />
+    </div>
   );
 };
+
+export default GlareHover;

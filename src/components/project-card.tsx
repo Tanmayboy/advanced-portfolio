@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { ExternalLink, Github } from 'lucide-react';
-import { GlareHover } from './glare-hover';
+import GlareHover from './glare-hover';
 
 type Project = {
     id: string;
@@ -34,8 +34,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 ease-in-out hover:!shadow-xl hover:-translate-y-2 dark:border-neutral-700 dark:hover:shadow-primary/20">
       <Link href={`/projects/${project.id}`} className="flex flex-col flex-grow">
         <CardHeader>
-          <GlareHover className="rounded-lg">
-            <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+          <GlareHover borderRadius='var(--radius)' className="overflow-hidden">
+            <div className="relative aspect-video w-full">
                 <Image
                     src={project.image}
                     alt={project.title}
