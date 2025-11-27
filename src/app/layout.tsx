@@ -40,7 +40,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <title>CodeCanvas Portfolio</title>
+        <title>Tanmay Goel's Portfolio</title>
         <meta name="description" content="A personal portfolio for showcasing projects and skills." />
       </head>
       <body className={cn('min-h-screen bg-background font-body antialiased', inter.variable)}>

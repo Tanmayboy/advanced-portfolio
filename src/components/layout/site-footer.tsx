@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Code } from 'lucide-react';
 
@@ -10,7 +11,7 @@ export function SiteFooter() {
           <p className="text-sm text-muted-foreground">
             Built by{' '}
             <Link href="/" className="font-medium underline underline-offset-4">
-              CodeCanvas
+              Tanmay Goel
             </Link>
             .
           </p>

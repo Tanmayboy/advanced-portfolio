@@ -24,19 +24,17 @@ export function SiteHeader() {
   const { width } = useWindowSize();
   const isDesktop = width ? width >= 768 : true;
 
-  const activeIndex = mainNav.findIndex((item) => item.href === pathname);
-
   return (
     <header className="fixed top-0 z-50 w-full">
       <div className="container flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
-          <span className="font-bold sm:inline-block">WendoJ.</span>
+          <span className="font-bold sm:inline-block">TanmayG.</span>
         </Link>
 
         {isDesktop ? (
           <div className="flex-1">
             <div style={{ height: '60px', position: 'relative' }}>
-              <GooeyNav items={mainNav} initialActiveIndex={activeIndex !== -1 ? activeIndex : 0} />
+              <GooeyNav items={mainNav} />
             </div>
           </div>
         ) : (
@@ -52,7 +50,7 @@ export function SiteHeader() {
               <div className="flex flex-col h-full">
                 <div className="flex items-center border-b pb-4">
                   <Link href="/" className="flex items-center space-x-2">
-                    <span className="font-bold">WendoJ.</span>
+                    <span className="font-bold">TanmayG.</span>
                   </Link>
                 </div>
                 <nav className="flex-1 mt-6">
@@ -81,7 +79,7 @@ export function SiteHeader() {
           </Sheet>
         )}
         
-        <nav className="hidden items-center space-x-2 md:flex">
+        <nav className="flex items-center space-x-2">
             <ThemeToggle />
         </nav>
       </div>

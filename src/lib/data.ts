@@ -2,7 +2,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { Code, Server, Smartphone, Wrench, Briefcase, User, GitBranch } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
-import type { CardNavItem } from '@/components/card-nav';
 
 export const mainNav = [
     { label: 'Home', href: '/' },
@@ -11,40 +10,8 @@ export const mainNav = [
     { label: 'Contact', href: '/contact' },
 ];
 
-export const cardNavItems: CardNavItem[] = [
-    {
-        label: 'Explore',
-        bgColor: 'hsl(var(--secondary))',
-        textColor: 'hsl(var(--secondary-foreground))',
-        links: [
-            { label: 'Home', href: '/', ariaLabel: 'Navigate to Home page' },
-            { label: 'My Skills', href: '/skills', ariaLabel: 'Navigate to Skills page' },
-        ]
-    },
-    {
-        label: 'Projects',
-        bgColor: 'hsl(var(--secondary))',
-        textColor: 'hsl(var(--secondary-foreground))',
-        links: [
-            { label: 'View All Projects', href: '/projects', ariaLabel: 'Navigate to Projects page' },
-            { label: 'E-commerce Platform', href: '/projects/project-1', ariaLabel: 'View Project 1' },
-            { label: 'Analytics Dashboard', href: '/projects/project-2', ariaLabel: 'View Project 2' },
-        ]
-    },
-    {
-        label: 'Connect',
-        bgColor: 'hsl(var(--secondary))',
-        textColor: 'hsl(var(--secondary-foreground))',
-        links: [
-            { label: 'Contact Me', href: '/contact', ariaLabel: 'Navigate to Contact page' },
-            { label: 'GitHub', href: 'https://github.com', ariaLabel: 'Open GitHub profile' },
-            { label: 'LinkedIn', href: 'https://linkedin.com', ariaLabel: 'Open LinkedIn profile' },
-        ]
-    }
-];
-
 export const aboutData = {
-    name: 'Alex Doe',
+    name: 'Tanmay Goel',
     title: 'Senior Full-Stack Developer & UI/UX Enthusiast',
     avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026024d',
     bioShort: 'Crafting elegant, high-performance web applications from concept to deployment.',
@@ -79,7 +46,7 @@ const ProductCard = ({ product }) => (
   <div className="card">
     <Image src={product.image} alt={product.name} width={300} height={200} />
     <h3>{product.name}</h3>
-    <p>\${product.price}</p>
+    <p>\\${product.price}</p>
     <button>Add to Cart</button>
   </div>
 );
