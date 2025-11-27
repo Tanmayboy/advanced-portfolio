@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Metadata } from 'next';
@@ -45,7 +46,7 @@ export default function RootLayout({
       <body className={cn('min-h-screen bg-background font-body antialiased', inter.variable)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <PageLoader isLoading={isLoading} />
-          <div className="relative flex min-h-screen flex-col">
+          <div className="relative flex min-h-screen flex-col pt-32">
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />

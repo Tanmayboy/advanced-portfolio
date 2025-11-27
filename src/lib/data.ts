@@ -1,11 +1,45 @@
+
 import type { LucideIcon } from 'lucide-react';
 import { Code, Server, Smartphone, Wrench, Briefcase, User, GitBranch } from 'lucide-react';
 import { PlaceHolderImages } from './placeholder-images';
+import type { CardNavItem } from '@/components/card-nav';
 
 export const mainNav = [
     { title: 'Home', href: '/' },
     { title: 'Projects', href: '/projects' },
     { title: 'Skills', href: '/skills' },
+];
+
+export const cardNavItems: CardNavItem[] = [
+    {
+        label: 'Explore',
+        bgColor: 'hsl(var(--secondary))',
+        textColor: 'hsl(var(--secondary-foreground))',
+        links: [
+            { label: 'Home', href: '/', ariaLabel: 'Navigate to Home page' },
+            { label: 'My Skills', href: '/skills', ariaLabel: 'Navigate to Skills page' },
+        ]
+    },
+    {
+        label: 'Projects',
+        bgColor: 'hsl(var(--secondary))',
+        textColor: 'hsl(var(--secondary-foreground))',
+        links: [
+            { label: 'View All Projects', href: '/projects', ariaLabel: 'Navigate to Projects page' },
+            { label: 'E-commerce Platform', href: '/projects/project-1', ariaLabel: 'View Project 1' },
+            { label: 'Analytics Dashboard', href: '/projects/project-2', ariaLabel: 'View Project 2' },
+        ]
+    },
+    {
+        label: 'Connect',
+        bgColor: 'hsl(var(--secondary))',
+        textColor: 'hsl(var(--secondary-foreground))',
+        links: [
+            { label: 'Contact Me', href: '/contact', ariaLabel: 'Navigate to Contact page' },
+            { label: 'GitHub', href: 'https://github.com', ariaLabel: 'Open GitHub profile' },
+            { label: 'LinkedIn', href: 'https://linkedin.com', ariaLabel: 'Open LinkedIn profile' },
+        ]
+    }
 ];
 
 export const aboutData = {
