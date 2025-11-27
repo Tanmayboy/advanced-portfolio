@@ -32,19 +32,20 @@ export function SiteHeader() {
           <Code className="h-6 w-6 text-primary" />
           <span className="font-bold">CodeCanvas</span>
         </Link>
-        <nav className="hidden gap-6 text-sm font-medium md:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
           {mainNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                'transition-colors hover:text-foreground/80',
-                isActive(item.href)
-                  ? 'text-foreground'
-                  : 'text-foreground/60'
+                'relative py-2 text-foreground/60 transition-colors hover:text-foreground/80',
+                isActive(item.href) && 'text-foreground'
               )}
             >
               {item.title}
+              {isActive(item.href) && (
+                <div className="absolute bottom-0 left-0 h-0.5 w-full bg-primary shadow-[0_0_10px_theme(colors.primary)]" />
+              )}
             </Link>
           ))}
         </nav>
