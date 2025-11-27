@@ -152,24 +152,3 @@ export const skills: SkillCategory[] = [
         ]
     }
 ];
-
-export const songs = [
-    {
-      title: "Ambient Gold",
-      artist: "A.I. Artist",
-      src: "/music/ambient-gold.mp3",
-      artwork: "https://picsum.photos/seed/ag/400/400",
-    },
-    {
-      title: "Future Retro",
-      artist: "A.I. Artist",
-      src: "/music/future-retro.mp3",
-      artwork: "https://picsum.photos/seed/fr/400/400",
-    },
-    {
-        title: "Lofi Dreams",
-        artist: "A.I. Artist",
-        src: "/music/lofi-dreams.mp3",
-        artwork: "https://picsum.photos/seed/ld/400/400",
-    },
-];

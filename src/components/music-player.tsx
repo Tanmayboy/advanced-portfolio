@@ -12,8 +12,8 @@ import {
   VolumeX,
   X,
   ListMusic,
+  Loader,
 } from 'lucide-react';
-import { songs } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -25,8 +25,12 @@ import {
 import { Slider } from '@/components/ui/slider';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import type { Song } from '@/app/songs/actions';
+import { getSongs } from '@/app/songs/actions';
 
 export function MusicPlayer() {
+  const [songs, setSongs] = useState<Song[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [currentSongIndex, setCurrentSongIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volume, setVolume] = useState(0.7);
@@ -36,11 +40,25 @@ export function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
+  useEffect(() => {
+    async function fetchSongs() {
+      try {
+        const fetchedSongs = await getSongs();
+        setSongs(fetchedSongs);
+      } catch (error) {
+        console.error('Failed to fetch songs:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchSongs();
+  }, []);
+
   const currentSong = songs[currentSongIndex];
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !currentSong) return;
 
     const setAudioData = () => {
       setDuration(audio.duration);
@@ -63,7 +81,7 @@ export function MusicPlayer() {
       audio.removeEventListener('timeupdate', setAudioTime);
       audio.removeEventListener('ended', handleEnded);
     };
-  }, [currentSongIndex]);
+  }, [currentSongIndex, songs]);
   
   useEffect(() => {
     if (audioRef.current) {
@@ -72,23 +90,26 @@ export function MusicPlayer() {
   }, [volume, isMuted])
 
   useEffect(() => {
-    if (isPlaying) {
+    if (isPlaying && currentSong) {
       audioRef.current?.play().catch(e => console.error("Playback failed", e));
     } else {
       audioRef.current?.pause();
     }
-  }, [isPlaying, currentSongIndex]);
+  }, [isPlaying, currentSongIndex, currentSong]);
 
   const handlePlayPause = () => {
+    if (songs.length === 0) return;
     setIsPlaying(!isPlaying);
   };
 
   const handleNext = () => {
+    if (songs.length === 0) return;
     setCurrentSongIndex((prevIndex) => (prevIndex + 1) % songs.length);
     setIsPlaying(true);
   };
 
   const handlePrev = () => {
+    if (songs.length === 0) return;
     setCurrentSongIndex((prevIndex) => (prevIndex - 1 + songs.length) % songs.length);
     setIsPlaying(true);
   };
@@ -134,11 +155,23 @@ export function MusicPlayer() {
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md p-0">
+        <DialogHeader className="absolute top-0 left-0 right-0 p-4 z-10">
+          <DialogTitle className="sr-only">Music Player</DialogTitle>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsDialogOpen(false)}
+            className="absolute top-2 right-2 h-8 w-8 text-white/80 hover:text-white bg-black/20 hover:bg-black/40"
+          >
+            <X className="h-4 w-4" />
+            <span className="sr-only">Close</span>
+          </Button>
+        </DialogHeader>
         <div className="relative">
             <div className="aspect-square w-full overflow-hidden rounded-t-lg">
                 <Image 
-                    src={currentSong.artwork} 
-                    alt={`Artwork for ${currentSong.title}`} 
+                    src={currentSong?.artwork || 'https://picsum.photos/seed/placeholder/400/400'} 
+                    alt={`Artwork for ${currentSong?.title || 'No song selected'}`} 
                     fill
                     className="object-cover"
                     data-ai-hint="music album cover"
@@ -147,21 +180,9 @@ export function MusicPlayer() {
             </div>
             <div className="absolute bottom-4 left-4 text-white">
                 <p className="text-sm text-white/80">Now Playing</p>
-                <h2 className="text-xl font-bold">{currentSong.title}</h2>
-                <h3 className="text-md">{currentSong.artist}</h3>
+                <h2 className="text-xl font-bold">{currentSong?.title || '---'}</h2>
+                <h3 className="text-md">{currentSong?.artist || '---'}</h3>
             </div>
-            <DialogHeader className="absolute top-0 left-0 right-0 p-4">
-                 <DialogTitle className="sr-only">Music Player</DialogTitle>
-                 <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setIsDialogOpen(false)}
-                    className="absolute top-2 right-2 h-8 w-8 text-white/80 hover:text-white bg-black/20 hover:bg-black/40"
-                  >
-                    <X className="h-4 w-4" />
-                    <span className="sr-only">Close</span>
-                  </Button>
-            </DialogHeader>
         </div>
         
         <div className="p-6 space-y-4">
@@ -171,6 +192,7 @@ export function MusicPlayer() {
                     max={duration || 100}
                     step={1}
                     onValueChange={handleProgressChange}
+                    disabled={songs.length === 0}
                 />
                 <div className="flex justify-between text-xs text-muted-foreground">
                     <span>{formatTime(progress)}</span>
@@ -179,13 +201,13 @@ export function MusicPlayer() {
             </div>
 
             <div className="flex items-center justify-center gap-4">
-                <Button variant="ghost" size="icon" onClick={handlePrev} className="h-12 w-12">
+                <Button variant="ghost" size="icon" onClick={handlePrev} className="h-12 w-12" disabled={songs.length === 0}>
                     <SkipBack className="h-6 w-6" />
                 </Button>
-                <Button variant="default" size="icon" onClick={handlePlayPause} className="h-16 w-16 rounded-full">
+                <Button variant="default" size="icon" onClick={handlePlayPause} className="h-16 w-16 rounded-full" disabled={songs.length === 0}>
                     {isPlaying ? <Pause className="h-8 w-8" /> : <Play className="h-8 w-8" />}
                 </Button>
-                <Button variant="ghost" size="icon" onClick={handleNext} className="h-12 w-12">
+                <Button variant="ghost" size="icon" onClick={handleNext} className="h-12 w-12" disabled={songs.length === 0}>
                     <SkipForward className="h-6 w-6" />
                 </Button>
             </div>
@@ -205,25 +227,33 @@ export function MusicPlayer() {
 
         <div className="max-h-48 overflow-y-auto border-t p-4">
              <h4 className="font-headline text-sm font-semibold mb-2 flex items-center gap-2"><ListMusic className="h-4 w-4" /> Playlist</h4>
-             <ul className="space-y-1">
-                {songs.map((song, index) => (
-                    <li key={index}>
-                        <button 
-                            onClick={() => handleSongSelect(index)} 
-                            className={cn(
-                                "w-full text-left p-2 rounded-md transition-colors text-sm",
-                                index === currentSongIndex ? "bg-primary/10 text-primary" : "hover:bg-accent"
-                            )}
-                        >
-                           <span className="font-medium">{song.title}</span>
-                           <span className="text-muted-foreground ml-2">- {song.artist}</span>
-                        </button>
-                    </li>
-                ))}
-             </ul>
+             {isLoading ? (
+                <div className="flex items-center justify-center p-4">
+                    <Loader className="h-6 w-6 animate-spin" />
+                </div>
+             ) : songs.length > 0 ? (
+                <ul className="space-y-1">
+                    {songs.map((song, index) => (
+                        <li key={index}>
+                            <button 
+                                onClick={() => handleSongSelect(index)} 
+                                className={cn(
+                                    "w-full text-left p-2 rounded-md transition-colors text-sm",
+                                    index === currentSongIndex ? "bg-primary/10 text-primary" : "hover:bg-accent"
+                                )}
+                            >
+                            <span className="font-medium">{song.title}</span>
+                            <span className="text-muted-foreground ml-2">- {song.artist}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+             ) : (
+                <p className="text-sm text-muted-foreground text-center p-4">No songs found in `public/music`.</p>
+             )}
         </div>
 
-        <audio ref={audioRef} src={currentSong.src} />
+        {currentSong && <audio ref={audioRef} src={currentSong.src} />}
       </DialogContent>
     </Dialog>
   );
