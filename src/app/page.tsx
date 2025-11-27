@@ -1,3 +1,4 @@
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { aboutData } from '@/lib/data';
@@ -9,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { skills } from '@/lib/data';
 import { AnimatedHeadline } from '@/components/animated-headline';
 import { MotionDiv, MotionSection } from '@/components/motion';
+import StarBorder from '@/components/ui/star-border';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -52,12 +54,12 @@ export default function Home() {
             {aboutData.bioShort}
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Button asChild size="lg">
-              <Link href="/projects">View My Work</Link>
-            </Button>
-            <Button asChild variant="secondary" size="lg">
-              <Link href="#about">About Me</Link>
-            </Button>
+            <StarBorder as={Link} href="/projects" color="hsl(var(--primary))">
+              View My Work
+            </StarBorder>
+             <StarBorder as={Link} href="#about" color="hsl(var(--primary))">
+              About Me
+            </StarBorder>
           </div>
         </MotionDiv>
         <MotionDiv 
