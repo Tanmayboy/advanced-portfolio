@@ -76,12 +76,17 @@ export function MusicPlayer() {
     audio.addEventListener('timeupdate', setAudioTime);
     audio.addEventListener('ended', handleEnded);
 
+    // If the new song is already loaded, start playing it
+    if (isPlaying && audio.readyState >= 2) {
+        audio.play().catch(e => console.error("Playback failed on song change", e));
+    }
+
     return () => {
       audio.removeEventListener('loadeddata', setAudioData);
       audio.removeEventListener('timeupdate', setAudioTime);
       audio.removeEventListener('ended', handleEnded);
     };
-  }, [currentSongIndex, songs]);
+  }, [currentSongIndex, songs, isPlaying]);
   
   useEffect(() => {
     if (audioRef.current) {
@@ -90,12 +95,17 @@ export function MusicPlayer() {
   }, [volume, isMuted])
 
   useEffect(() => {
-    if (isPlaying && currentSong) {
-      audioRef.current?.play().catch(e => console.error("Playback failed", e));
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      // Only play if the audio is ready (readyState > 2 means it has enough data)
+      if (audio.readyState > 2) {
+        audio.play().catch(e => console.error("Playback failed", e));
+      }
     } else {
-      audioRef.current?.pause();
+      audio.pause();
     }
-  }, [isPlaying, currentSongIndex, currentSong]);
+  }, [isPlaying, currentSong]);
 
   const handlePlayPause = () => {
     if (songs.length === 0) return;
@@ -155,7 +165,7 @@ export function MusicPlayer() {
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-md p-0">
-        <DialogHeader className="absolute top-0 left-0 right-0 p-4 z-10">
+        <DialogHeader className="p-4 z-10">
           <DialogTitle className="sr-only">Music Player</DialogTitle>
           <Button
             variant="ghost"
