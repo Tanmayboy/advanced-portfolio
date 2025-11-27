@@ -22,7 +22,9 @@ export const aboutData = {
     socials: {
         github: 'https://github.com',
         linkedin: 'https://linkedin.com',
-        email: 'alex.doe@example.com'
+        email: 'tanmaygoel.business@gmail.com',
+        discord: "https://discord.com/users/479237234423431168",
+        discordWebhookUrl: "YOUR_DISCORD_WEBHOOK_URL"
     }
 };
 
@@ -38,27 +40,7 @@ export const projects = [
         githubUrl: '#',
         image: findImage('project-e-commerce'),
         imageHint: 'web application',
-        codeSnippet: `
-// Example: Product Component in React
-import Image from 'next/image';
-
-const ProductCard = ({ product }) => (
-  <div className="card">
-    <Image src={product.image} alt={product.name} width={300} height={200} />
-    <h3>{product.name}</h3>
-    <p>$` + `{product.price}</p>
-    <button>Add to Cart</button>
-  </div>
-);
-
-// To use this component:
-const sampleProduct = { 
-  image: '/path/to/image.jpg', 
-  name: 'Cool Gadget', 
-  price: '49.99' 
-};
-<ProductCard product={sampleProduct} />
-        `
+        codeSnippet: "const ProductCard = ({ product }) => ( <div className=\"card\"> <Image src={product.image} alt={product.name} width={300} height={200} /> <h3>{product.name}</h3> <p>${product.price}</p> <button>Add to Cart</button> </div>); const sampleProduct = { image: '/path/to/image.jpg', name: 'Cool Gadget', price: '49.99' }; <ProductCard product={sampleProduct} />"
     },
     {
         id: 'project-2',
