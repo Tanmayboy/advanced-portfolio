@@ -55,9 +55,6 @@ export default function Home() {
           <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
             {aboutData.bioShort}
           </p>
-          <div className="my-8">
-            <div className="loader"></div>
-          </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
             <StarBorder as={Link} href="/projects" color="hsl(var(--primary))">
               View My Work
