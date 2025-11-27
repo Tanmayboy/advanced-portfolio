@@ -1,5 +1,7 @@
+
 'use client';
 import React, { useRef, useEffect, useState } from 'react';
+import Link from 'next/link';
 
 interface GooeyNavItem {
   label: string;
@@ -303,14 +305,14 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
                   activeIndex === index ? 'active' : ''
                 }`}
               >
-                <a
+                <Link
                   href={item.href}
                   onClick={e => handleClick(e, index)}
                   onKeyDown={e => handleKeyDown(e, index)}
                   className="outline-none py-[0.8em] px-[1em] inline-block"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -330,5 +332,3 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
 };
 
 export default GooeyNav;
-
-    
