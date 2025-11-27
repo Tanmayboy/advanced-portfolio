@@ -137,7 +137,7 @@ export default function Home() {
         >
             {skills.map((category) => (
             <MotionDiv key={category.name} variants={cardVariants}>
-              <SpotlightCard className="flex h-full flex-col">
+              <SpotlightCard className="flex h-full flex-col group">
                   <CardHeader className="flex flex-row items-center gap-4">
                   <category.icon className="h-8 w-8 text-primary transition-transform duration-300 group-hover:scale-125" />
                   <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>

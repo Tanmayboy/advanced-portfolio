@@ -1,21 +1,22 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
+import { Card, CardProps } from '@/components/ui/card';
 
 interface Position {
   x: number;
   y: number;
 }
 
-interface SpotlightCardProps extends React.PropsWithChildren {
-  className?: string;
+interface SpotlightCardProps extends CardProps {
   spotlightColor?: string;
 }
 
 const SpotlightCard: React.FC<SpotlightCardProps> = ({
   children,
   className = '',
-  spotlightColor = 'rgba(152, 255, 152, 0.25)' // Default to primary green
+  spotlightColor = 'hsl(var(--primary) / 0.15)',
+  ...props
 }) => {
   const divRef = useRef<HTMLDivElement>(null);
   const [isFocused, setIsFocused] = useState<boolean>(false);
@@ -48,14 +49,15 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
   };
 
   return (
-    <div
+    <Card
       ref={divRef}
       onMouseMove={handleMouseMove}
       onFocus={handleFocus}
       onBlur={handleBlur}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className={`relative rounded-lg border bg-card text-card-foreground overflow-hidden group transition-all duration-300 ease-in-out hover:!shadow-xl hover:-translate-y-2 dark:border-neutral-700 dark:hover:shadow-primary/20 ${className}`}
+      className={`relative overflow-hidden transition-shadow-transform-border duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 ${className}`}
+      {...props}
     >
       <div
         className="pointer-events-none absolute -inset-px opacity-0 transition-opacity duration-300"
@@ -65,7 +67,7 @@ const SpotlightCard: React.FC<SpotlightCardProps> = ({
         }}
       />
       {children}
-    </div>
+    </Card>
   );
 };
 

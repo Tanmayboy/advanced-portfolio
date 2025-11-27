@@ -13,6 +13,8 @@ import { PageLoader } from '@/components/page-loader';
 import { Inter } from 'next/font/google';
 import { ReadingProgressBar } from '@/components/reading-progress-bar';
 import { ScrollToTopButton } from '@/components/scroll-to-top-button';
+import { useKonamiCode } from '@/hooks/use-konami-code';
+import { useToast } from '@/hooks/use-toast';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -29,6 +31,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
+
+  const showKonamiToast = () => {
+    toast({
+      title: '🎮 Konami Code Activated! 🎮',
+      description: 'You found the secret! Welcome, fellow gamer.',
+    });
+  };
+
+  useKonamiCode(showKonamiToast);
 
   useEffect(() => {
     // Simulate loading time and then hide the loader
