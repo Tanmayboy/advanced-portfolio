@@ -31,7 +31,7 @@ const containerVariants = {
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4 py-8 md:py-16">
+    <div className="container mx-auto px-4 py-8 md:py-12">
       <section
         id="home"
         className="flex min-h-[calc(100vh-8rem)] flex-col items-center justify-center text-center"

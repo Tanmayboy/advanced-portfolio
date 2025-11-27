@@ -46,9 +46,9 @@ export default function RootLayout({
       <body className={cn('min-h-screen bg-background font-body antialiased', inter.variable)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <PageLoader isLoading={isLoading} />
-          <div className="relative flex min-h-screen flex-col pt-24 md:pt-32">
+          <div className="relative flex min-h-screen flex-col">
             <SiteHeader />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1 pt-16">{children}</main>
             <SiteFooter />
           </div>
           <Toaster />
