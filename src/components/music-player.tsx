@@ -151,6 +151,7 @@ export function MusicPlayer() {
                 <h3 className="text-md">{currentSong.artist}</h3>
             </div>
             <DialogHeader className="absolute top-0 left-0 right-0 p-4">
+                 <DialogTitle className="sr-only">Music Player</DialogTitle>
                  <Button
                     variant="ghost"
                     size="icon"
