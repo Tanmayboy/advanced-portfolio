@@ -18,7 +18,6 @@ export interface GooeyNavProps {
   particleR?: number;
   timeVariance?: number;
   colors?: number[];
-  initialActiveIndex?: number;
 }
 
 const GooeyNav: React.FC<GooeyNavProps> = ({
@@ -29,16 +28,17 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
   particleR = 100,
   timeVariance = 300,
   colors = [1, 2, 3, 1, 2, 3, 1, 4],
-  initialActiveIndex = 0
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLUListElement>(null);
   const filterRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  
   const pathname = usePathname();
-  const currentIndex = items.findIndex(item => item.href === pathname);
-  const [activeIndex, setActiveIndex] = useState<number>(currentIndex !== -1 ? currentIndex : initialActiveIndex);
+
+  const [activeIndex, setActiveIndex] = useState(() => {
+    const initialIndex = items.findIndex(item => item.href === pathname);
+    return initialIndex !== -1 ? initialIndex : 0;
+  });
 
   useEffect(() => {
     const newIndex = items.findIndex(item => item.href === pathname);
@@ -116,9 +116,9 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
   
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {
     const liEl = e.currentTarget.parentElement;
-    if (activeIndex === index || !liEl) return;
+    if (!liEl || activeIndex === index) return;
     
-    // We let the useEffect handle setting activeIndex based on pathname
+    // Let useEffect handle setting activeIndex based on pathname
     // setActiveIndex(index);
     
     updateEffectPosition(liEl);
@@ -181,7 +181,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
             position: absolute;
             inset: -75px;
             z-index: -2;
-            background: hsl(var(--background));
+            background: transparent;
           }
           .effect.filter::after {
             content: "";
@@ -326,5 +326,3 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
 };
 
 export default GooeyNav;
-
-    
