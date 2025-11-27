@@ -15,6 +15,7 @@ import {
 import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 import { mainNav } from '@/lib/data';
+import GooeyNav from '../gooey-nav';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -24,6 +25,10 @@ export function SiteHeader() {
     // Handle exact match for homepage, and startsWith for other pages.
     return href === '/' ? pathname === href : pathname.startsWith(href);
   };
+  
+  const navItems = mainNav.map(item => ({ label: item.title, href: item.href }));
+  const initialActiveIndex = mainNav.findIndex(item => isActive(item.href));
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -32,23 +37,9 @@ export function SiteHeader() {
           <Code className="h-6 w-6 text-primary" />
           <span className="font-bold">CodeCanvas</span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
-          {mainNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                'relative py-2 text-foreground/60 transition-colors hover:text-foreground/80',
-                isActive(item.href) && 'text-foreground'
-              )}
-            >
-              {item.title}
-              {isActive(item.href) && (
-                <div className="absolute bottom-0 left-0 h-0.5 w-full bg-primary shadow-[0_0_10px_theme(colors.primary)]" />
-              )}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden md:flex">
+          <GooeyNav items={navItems} initialActiveIndex={initialActiveIndex > -1 ? initialActiveIndex : 0} />
+        </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
