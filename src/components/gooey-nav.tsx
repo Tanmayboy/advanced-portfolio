@@ -151,7 +151,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
     });
     resizeObserver.observe(containerRef.current);
     return () => resizeObserver.disconnect();
-  }, [activeIndex]);
+  }, [activeIndex, items]); // Rerun when items change too
 
   return (
     <>
@@ -277,6 +277,9 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
             opacity: 1;
             transform: scale(1);
           }
+          li > a {
+             color: hsl(var(--muted-foreground));
+          }
           li::after {
             content: "";
             position: absolute;
@@ -295,9 +298,6 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
           <ul
             ref={navRef}
             className="flex gap-4 list-none p-0 px-2 m-0 relative z-[3]"
-            style={{
-              color: 'hsl(var(--muted-foreground))',
-            }}
           >
             {items.map((item, index) => (
               <li
@@ -326,3 +326,5 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
 };
 
 export default GooeyNav;
+
+    
