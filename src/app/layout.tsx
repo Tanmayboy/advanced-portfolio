@@ -11,6 +11,8 @@ import { Toaster } from '@/components/ui/toaster';
 import { useState, useEffect } from 'react';
 import { PageLoader } from '@/components/page-loader';
 import { Inter } from 'next/font/google';
+import { ReadingProgressBar } from '@/components/reading-progress-bar';
+import { ScrollToTopButton } from '@/components/scroll-to-top-button';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -46,12 +48,14 @@ export default function RootLayout({
       <body className={cn('min-h-screen bg-background font-body antialiased', inter.variable)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <PageLoader isLoading={isLoading} />
+          <ReadingProgressBar />
           <div className="relative flex min-h-screen flex-col">
             <SiteHeader />
             <main className="flex-1 pt-16">{children}</main>
             <SiteFooter />
           </div>
           <Toaster />
+          <ScrollToTopButton />
         </ThemeProvider>
       </body>
     </html>
