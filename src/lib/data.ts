@@ -50,6 +50,14 @@ const ProductCard = ({ product }) => (
     <button>Add to Cart</button>
   </div>
 );
+
+// To use this component:
+// const sampleProduct = { 
+//   image: '/path/to/image.jpg', 
+//   name: 'Cool Gadget', 
+//   price: '49.99' 
+// };
+// <ProductCard product={sampleProduct} />
         `
     },
     {

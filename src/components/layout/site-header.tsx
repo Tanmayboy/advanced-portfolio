@@ -32,10 +32,8 @@ export function SiteHeader() {
         </Link>
 
         {isDesktop ? (
-          <div className="flex-1">
-            <div style={{ height: '60px', position: 'relative' }}>
-              <GooeyNav items={mainNav} />
-            </div>
+          <div className="flex-1 flex justify-center items-center" style={{ height: '60px', position: 'relative' }}>
+            <GooeyNav items={mainNav} />
           </div>
         ) : (
            <Sheet>
