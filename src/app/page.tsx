@@ -1,18 +1,15 @@
 
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { aboutData } from '@/lib/data';
+import { aboutData, projects, skills } from '@/lib/data';
 import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { ProjectCard } from '@/components/project-card';
-import { projects } from '@/lib/data';
 import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { skills } from '@/lib/data';
-import { AnimatedHeadline } from '@/components/animated-headline';
 import { MotionDiv, MotionSection } from '@/components/motion';
-import StarBorder from '@/components/ui/star-border';
 import SpotlightCard from '@/components/ui/spotlight-card';
+import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -31,47 +28,58 @@ const containerVariants = {
 
 export default function Home() {
   return (
-    <div className="container mx-auto px-4 py-8 md:py-12">
+    <div className="container mx-auto px-4 md:pt-16 pt-8">
       <section
         id="home"
-        className="flex min-h-[calc(100vh-8rem)] flex-col items-center justify-center text-center"
+        className="grid md:grid-cols-2 gap-8 items-center min-h-[calc(100vh-8rem)]"
       >
         <MotionDiv
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="space-y-6"
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          className="space-y-6 text-center md:text-left"
         >
-          <Avatar className="mx-auto h-32 w-32 shadow-lg">
-            <AvatarImage src={aboutData.avatar} alt={aboutData.name} />
-            <AvatarFallback>{aboutData.name.charAt(0)}</AvatarFallback>
-          </Avatar>
-          <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-            <span className="bg-gradient-to-r from-primary to-fuchsia-500 bg-clip-text text-transparent">
-              {aboutData.name}
+          <div className="flex gap-2 justify-center md:justify-start">
+            <Badge variant="secondary">Next.js</Badge>
+            <Badge variant="secondary">TailwindCSS</Badge>
+            <Badge variant="secondary">TypeScript</Badge>
+          </div>
+          <h1 className="font-headline text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl">
+            Hello, I'm <br />
+            <span className="bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">
+              {aboutData.name}.
             </span>
           </h1>
-          <AnimatedHeadline />
-          <p className="max-w-[700px] text-lg text-muted-foreground md:text-xl">
+          <p className="max-w-xl text-lg text-muted-foreground mx-auto md:mx-0">
             {aboutData.bioShort}
           </p>
-          <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <StarBorder as={Link} href="/projects" color="hsl(var(--primary))">
-              View My Work
-            </StarBorder>
-             <StarBorder as={Link} href="#about" color="hsl(var(--primary))">
-              About Me
-            </StarBorder>
+          <div className="flex flex-col gap-4 sm:flex-row sm:justify-center md:justify-start">
+            <Button asChild size="lg">
+              <Link href="/projects">
+                View My Work
+              </Link>
+            </Button>
+             <Button asChild size="lg" variant="outline">
+              <Link href="#about">
+                Learn More
+              </Link>
+            </Button>
           </div>
         </MotionDiv>
         <MotionDiv 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.5, ease: 'easeInOut' }}
-          className="absolute bottom-12"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
+          className="relative hidden md:block"
         >
-          <div className="animate-bounce">
-            <ArrowDown className="h-6 w-6 text-muted-foreground" />
+          <div className="aspect-square relative rounded-lg p-4 bg-secondary/20 border border-border">
+            <Image 
+                src="https://picsum.photos/seed/abstract-art/800/800"
+                alt="Abstract Art"
+                fill
+                className="object-cover rounded-md"
+                data-ai-hint="abstract art"
+            />
           </div>
         </MotionDiv>
       </section>
@@ -192,5 +200,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
