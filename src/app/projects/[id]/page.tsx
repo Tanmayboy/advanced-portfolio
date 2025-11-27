@@ -61,7 +61,8 @@ export default function ProjectDetailsPage({ params }: { params: { id: string } 
 }
 
 export async function generateStaticParams() {
-    return projects.map((project) => ({
+    const staticParams = projects.map((project) => ({
       id: project.id,
     }));
+    return staticParams;
 }
