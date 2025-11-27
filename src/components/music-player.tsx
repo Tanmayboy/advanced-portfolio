@@ -47,8 +47,6 @@ export function MusicPlayer() {
         const fetchedSongs = await getSongs();
         if (fetchedSongs.length > 0) {
             setSongs(fetchedSongs);
-            setIsPlaying(true); // Autostart playback
-            setIsDialogOpen(true); // Open the dialog
         }
       } catch (error) {
         console.error('Failed to fetch songs:', error);
@@ -66,7 +64,9 @@ export function MusicPlayer() {
     if (!audio || !currentSong) return;
 
     const setAudioData = () => {
-      setDuration(audio.duration);
+      if(audio.duration !== Infinity) {
+        setDuration(audio.duration);
+      }
     };
 
     const setAudioTime = () => {
@@ -78,16 +78,17 @@ export function MusicPlayer() {
     };
 
     audio.addEventListener('loadeddata', setAudioData);
+    audio.addEventListener('durationchange', setAudioData);
     audio.addEventListener('timeupdate', setAudioTime);
     audio.addEventListener('ended', handleEnded);
 
-    // If the new song is already loaded, start playing it
-    if (isPlaying && audio.readyState >= 2) {
-        audio.play().catch(e => console.error("Playback failed on song change", e));
+    if (isPlaying) {
+      audio.play().catch(e => console.error("Playback failed on song change", e));
     }
 
     return () => {
       audio.removeEventListener('loadeddata', setAudioData);
+      audio.removeEventListener('durationchange', setAudioData);
       audio.removeEventListener('timeupdate', setAudioTime);
       audio.removeEventListener('ended', handleEnded);
     };
@@ -101,11 +102,18 @@ export function MusicPlayer() {
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !currentSong) return;
+  
     if (isPlaying) {
-      // Only play if the audio is ready (readyState > 2 means it has enough data)
-      if (audio.readyState > 2) {
-        audio.play().catch(e => console.error("Playback failed", e));
+      // The play() request returns a promise. We can chain a catch to it.
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          // Autoplay was prevented.
+          console.error("Playback failed:", error);
+          // We can optionally set isPlaying to false here to reflect the state
+          setIsPlaying(false);
+        });
       }
     } else {
       audio.pause();
@@ -152,6 +160,7 @@ export function MusicPlayer() {
   };
 
   const formatTime = (timeInSeconds: number) => {
+    if (isNaN(timeInSeconds)) return "0:00";
     const minutes = Math.floor(timeInSeconds / 60);
     const seconds = Math.floor(timeInSeconds % 60);
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
@@ -159,6 +168,10 @@ export function MusicPlayer() {
 
   const handleOpenChange = (open: boolean) => {
     setIsDialogOpen(open);
+    if (open && songs.length > 0 && !isPlaying) {
+      // Start playing on first open if not already playing
+      setIsPlaying(true);
+    }
     if (!open) {
       setIsPlaying(false);
     }
@@ -171,15 +184,15 @@ export function MusicPlayer() {
         <Button
           variant="default"
           size="icon"
-          className="fixed bottom-20 right-8 z-50 rounded-full shadow-lg h-12 w-12"
+          className="fixed bottom-8 left-8 z-50 rounded-full shadow-lg h-14 w-14"
           aria-label="Open Music Player"
         >
           <Music className="h-6 w-6" />
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-md p-0">
+      <DialogContent className="max-w-md p-0 sm:rounded-lg sm:bottom-auto sm:left-auto sm:right-auto sm:top-1/2 w-full fixed bottom-0 left-0 right-0 transform-none sm:-translate-x-1/2 sm:-translate-y-1/2">
         <DialogHeader className="p-4 z-10">
-          <DialogTitle className="sr-only">Music Player</DialogTitle>
+           <DialogTitle className="sr-only">Music Player</DialogTitle>
           <Button
             variant="ghost"
             size="icon"
@@ -191,7 +204,7 @@ export function MusicPlayer() {
           </Button>
         </DialogHeader>
         <div className="relative">
-            <div className="aspect-square w-full overflow-hidden rounded-t-lg">
+            <div className="aspect-square w-full overflow-hidden sm:rounded-t-lg">
                 <Image 
                     src={currentSong?.artwork || 'https://picsum.photos/seed/placeholder/400/400'} 
                     alt={`Artwork for ${currentSong?.title || 'No song selected'}`} 
