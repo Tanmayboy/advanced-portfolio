@@ -9,6 +9,9 @@ import { SiteFooter } from '@/components/layout/site-footer';
 import { Toaster } from '@/components/ui/toaster';
 import { useState, useEffect } from 'react';
 import { PageLoader } from '@/components/page-loader';
+import { Inter } from 'next/font/google';
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 // Metadata needs to be exported from a server component or at the module level, but not within a client component.
 // We can't define it in the component itself anymore because the layout is now a client component.
@@ -38,11 +41,8 @@ export default function RootLayout({
       <head>
         <title>CodeCanvas Portfolio</title>
         <meta name="description" content="A personal portfolio for showcasing projects and skills." />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet" />
       </head>
-      <body className={cn('min-h-screen bg-background font-body antialiased', 'font-body')}>
+      <body className={cn('min-h-screen bg-background font-body antialiased', inter.variable)}>
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <PageLoader isLoading={isLoading} />
           <div className="relative flex min-h-screen flex-col">
