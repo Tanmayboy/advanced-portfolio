@@ -1,6 +1,7 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { skills } from '@/lib/data';
 import { MotionDiv } from '@/components/motion';
+import SpotlightCard from '@/components/ui/spotlight-card';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 20 },
@@ -38,12 +39,12 @@ export default function SkillsPage() {
       >
         {skills.map((category) => (
           <MotionDiv key={category.name} variants={cardVariants}>
-            <Card className="group flex h-full flex-col transition-all duration-300 ease-in-out hover:!shadow-xl hover:-translate-y-2 dark:border-neutral-700 dark:hover:shadow-primary/20">
+            <SpotlightCard className="flex h-full flex-col">
               <CardHeader className="flex flex-row items-center gap-4">
                 <category.icon className="h-8 w-8 text-primary transition-transform duration-300 group-hover:scale-125" />
                 <CardTitle className="font-headline text-2xl">{category.name}</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="flex-grow">
                 <ul className="space-y-3">
                   {category.skills.map((skill) => (
                     <li key={skill.name} className="flex items-center gap-3">
@@ -53,7 +54,7 @@ export default function SkillsPage() {
                   ))}
                 </ul>
               </CardContent>
-            </Card>
+            </SpotlightCard>
           </MotionDiv>
         ))}
       </MotionDiv>
