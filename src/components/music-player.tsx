@@ -22,11 +22,11 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Slider } from '@/components/ui/slider';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 import type { Song } from '@/app/songs/actions';
 import { getSongs } from '@/app/songs/actions';
+import ElasticSlider from './ui/elastic-slider';
 
 export function MusicPlayer() {
   const [songs, setSongs] = useState<Song[]>([]);
@@ -39,7 +39,7 @@ export function MusicPlayer() {
   const [duration, setDuration] = useState(0);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
-
+  const hasInteracted = useRef(false);
 
   useEffect(() => {
     async function fetchSongs() {
@@ -104,14 +104,11 @@ export function MusicPlayer() {
     const audio = audioRef.current;
     if (!audio || !currentSong) return;
   
-    if (isPlaying) {
-      // The play() request returns a promise. We can chain a catch to it.
+    if (isPlaying && audio.readyState >= 3) {
       const playPromise = audio.play();
       if (playPromise !== undefined) {
         playPromise.catch(error => {
-          // Autoplay was prevented.
           console.error("Playback failed:", error);
-          // We can optionally set isPlaying to false here to reflect the state
           setIsPlaying(false);
         });
       }
@@ -137,9 +134,8 @@ export function MusicPlayer() {
     setIsPlaying(true);
   };
 
-  const handleVolumeChange = (value: number[]) => {
-    const newVolume = value[0];
-    setVolume(newVolume);
+  const handleVolumeChange = (newVolume: number) => {
+    setVolume(newVolume / 100);
     if(newVolume === 0) setIsMuted(true);
     else setIsMuted(false);
   };
@@ -148,9 +144,10 @@ export function MusicPlayer() {
     setIsMuted(!isMuted);
   }
 
-  const handleProgressChange = (value: number[]) => {
+  const handleProgressChange = (value: number) => {
     if (audioRef.current) {
-      audioRef.current.currentTime = value[0];
+      audioRef.current.currentTime = value;
+      setProgress(value);
     }
   };
   
@@ -168,15 +165,16 @@ export function MusicPlayer() {
 
   const handleOpenChange = (open: boolean) => {
     setIsDialogOpen(open);
-    if (open && songs.length > 0 && !isPlaying) {
-      // Start playing on first open if not already playing
-      setIsPlaying(true);
+    if (open && !hasInteracted.current) {
+      hasInteracted.current = true;
+      if (songs.length > 0 && !isPlaying) {
+        setIsPlaying(true);
+      }
     }
     if (!open) {
       setIsPlaying(false);
     }
   };
-
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleOpenChange}>
@@ -223,17 +221,15 @@ export function MusicPlayer() {
         
         <div className="p-6 space-y-4">
             <div className="space-y-2">
-                <Slider
-                    value={[progress]}
-                    max={duration || 100}
-                    step={1}
-                    onValueChange={handleProgressChange}
-                    disabled={songs.length === 0}
+                <ElasticSlider 
+                    value={progress}
+                    maxValue={duration || 100}
+                    onChange={handleProgressChange}
+                    className="w-full"
+                    leftIcon={<span className="text-xs">{formatTime(progress)}</span>}
+                    rightIcon={<span className="text-xs">{formatTime(duration)}</span>}
+                    aria-label="Song progress"
                 />
-                <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>{formatTime(progress)}</span>
-                    <span>{formatTime(duration)}</span>
-                </div>
             </div>
 
             <div className="flex items-center justify-center gap-4">
@@ -248,15 +244,16 @@ export function MusicPlayer() {
                 </Button>
             </div>
             
-            <div className="flex items-center gap-2">
+             <div className="flex items-center gap-2 px-4">
                 <Button variant="ghost" size="icon" onClick={handleMuteToggle}>
                     {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
                 </Button>
-                <Slider
-                    value={[isMuted ? 0 : volume]}
-                    max={1}
-                    step={0.01}
-                    onValueChange={handleVolumeChange}
+                <ElasticSlider
+                    value={isMuted ? 0 : volume * 100}
+                    maxValue={100}
+                    onChange={handleVolumeChange}
+                    className="w-full"
+                    aria-label="Volume control"
                 />
             </div>
         </div>
