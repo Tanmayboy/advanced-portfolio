@@ -37,14 +37,19 @@ export function MusicPlayer() {
   const [isMuted, setIsMuted] = useState(false);
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
-  const audioRef = useRef<HTMLAudioElement>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
 
   useEffect(() => {
     async function fetchSongs() {
       try {
         const fetchedSongs = await getSongs();
-        setSongs(fetchedSongs);
+        if (fetchedSongs.length > 0) {
+            setSongs(fetchedSongs);
+            setIsPlaying(true); // Autostart playback
+            setIsDialogOpen(true); // Open the dialog
+        }
       } catch (error) {
         console.error('Failed to fetch songs:', error);
       } finally {
@@ -152,8 +157,16 @@ export function MusicPlayer() {
     return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
   };
 
+  const handleOpenChange = (open: boolean) => {
+    setIsDialogOpen(open);
+    if (!open) {
+      setIsPlaying(false);
+    }
+  };
+
+
   return (
-    <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+    <Dialog open={isDialogOpen} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
           variant="default"
@@ -170,7 +183,7 @@ export function MusicPlayer() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setIsDialogOpen(false)}
+            onClick={() => handleOpenChange(false)}
             className="absolute top-2 right-2 h-8 w-8 text-white/80 hover:text-white bg-black/20 hover:bg-black/40"
           >
             <X className="h-4 w-4" />
