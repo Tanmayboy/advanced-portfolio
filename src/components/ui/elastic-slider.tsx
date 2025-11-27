@@ -1,7 +1,9 @@
 
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, useMotionValueEvent, useTransform } from 'motion';
+import { animate } from 'motion';
+import { motion, useMotionValue, useMotionValueEvent, useTransform } from 'framer-motion';
+
 
 const MAX_OVERFLOW = 50;
 
@@ -217,7 +219,7 @@ const Slider: React.FC<SliderProps> = ({
           {rightIcon}
         </motion.div>}
       </motion.div>
-      <motion.p 
+      <motion.p
         className="absolute text-muted-foreground transform -translate-y-4 text-xs font-medium tracking-wide"
         style={{
              opacity: useTransform(scale, [1, 1.2], [0, 1]),
