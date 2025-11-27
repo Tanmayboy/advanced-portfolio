@@ -5,9 +5,10 @@ import { PlaceHolderImages } from './placeholder-images';
 import type { CardNavItem } from '@/components/card-nav';
 
 export const mainNav = [
-    { title: 'Home', href: '/' },
-    { title: 'Projects', href: '/projects' },
-    { title: 'Skills', href: '/skills' },
+    { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
+    { label: 'Skills', href: '/skills' },
+    { label: 'Contact', href: '/contact' },
 ];
 
 export const cardNavItems: CardNavItem[] = [

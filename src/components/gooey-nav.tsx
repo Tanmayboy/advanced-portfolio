@@ -2,6 +2,7 @@
 'use client';
 import React, { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 interface GooeyNavItem {
   label: string;
@@ -27,13 +28,17 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
   particleR = 100,
   timeVariance = 300,
   colors = [1, 2, 3, 1, 2, 3, 1, 4],
-  initialActiveIndex = 0
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLUListElement>(null);
   const filterRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  const [activeIndex, setActiveIndex] = useState<number>(initialActiveIndex);
+  
+  const pathname = usePathname();
+  const [activeIndex, setActiveIndex] = useState<number>(() => {
+    const foundIndex = items.findIndex(item => item.href === pathname);
+    return foundIndex !== -1 ? foundIndex : 0;
+  });
 
   const noise = (n = 1) => n / 2 - Math.random() * n;
   const getXY = (distance: number, pointIndex: number, totalPoints: number): [number, number] => {
@@ -70,7 +75,7 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
         particle.style.setProperty('--end-y', `${p.end[1]}px`);
         particle.style.setProperty('--time', `${p.time}ms`);
         particle.style.setProperty('--scale', `${p.scale}`);
-        particle.style.setProperty('--color', `var(--color-${p.color}, white)`);
+        particle.style.setProperty('--color', `var(--chart-${p.color}, hsl(var(--primary)))`);
         particle.style.setProperty('--rotate', `${p.rotate}deg`);
         point.classList.add('point');
         particle.appendChild(point);
@@ -100,50 +105,44 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
     Object.assign(textRef.current.style, styles);
     textRef.current.innerText = element.innerText;
   };
-  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>, index: number) => {
-    const liEl = e.currentTarget.parentElement;
-    if (!liEl) return;
-    if (activeIndex === index) return;
+
+  const handleClick = (index: number) => {
+    const liEl = navRef.current?.querySelectorAll('li a')[index];
+    if (!liEl || activeIndex === index) return;
+    
     setActiveIndex(index);
-    updateEffectPosition(liEl);
+    updateEffectPosition(liEl as HTMLElement);
+    
     if (filterRef.current) {
       const particles = filterRef.current.querySelectorAll('.particle');
       particles.forEach(p => filterRef.current!.removeChild(p));
+      makeParticles(filterRef.current);
     }
     if (textRef.current) {
       textRef.current.classList.remove('active');
       void textRef.current.offsetWidth;
       textRef.current.classList.add('active');
     }
-    if (filterRef.current) {
-      makeParticles(filterRef.current);
-    }
   };
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLAnchorElement>, index: number) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const liEl = e.currentTarget.parentElement;
-      if (liEl) {
-        handleClick(
-          {
-            currentTarget: e.currentTarget
-          } as React.MouseEvent<HTMLAnchorElement>,
-          index
-        );
-      }
+
+  useEffect(() => {
+    const foundIndex = items.findIndex(item => item.href === pathname);
+    if(foundIndex !== -1 && foundIndex !== activeIndex) {
+        setActiveIndex(foundIndex);
     }
-  };
+  }, [pathname, items, activeIndex]);
+
   useEffect(() => {
     if (!navRef.current || !containerRef.current || !textRef.current) return;
     const activeLi = navRef.current.querySelectorAll('li a')[activeIndex] as HTMLElement;
-    if (activeLi && activeLi.parentElement) {
-      updateEffectPosition(activeLi.parentElement);
+    if (activeLi) {
+      updateEffectPosition(activeLi);
       textRef.current?.classList.add('active');
     }
     const resizeObserver = new ResizeObserver(() => {
       const currentActiveLi = navRef.current?.querySelectorAll('li a')[activeIndex] as HTMLElement;
-      if (currentActiveLi && currentActiveLi.parentElement) {
-        updateEffectPosition(currentActiveLi.parentElement);
+      if (currentActiveLi) {
+        updateEffectPosition(currentActiveLi);
       }
     });
     resizeObserver.observe(containerRef.current);
@@ -175,7 +174,6 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
           }
           .effect.filter {
             filter: url(#gooey-filter);
-            mix-blend-mode: lighten;
           }
           .effect.filter::before {
             content: "";
@@ -270,24 +268,13 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
               opacity: 0;
             }
           }
-          .gooey-nav-item.active {
+          .gooey-nav-item a {
+             color: hsl(var(--muted-foreground));
+             transition: color 0.3s ease;
+          }
+          .gooey-nav-item.active a {
             color: hsl(var(--background));
             text-shadow: none;
-          }
-          .gooey-nav-item.active::after {
-            opacity: 1;
-            transform: scale(1);
-          }
-          .gooey-nav-item::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 8px;
-            background: hsl(var(--foreground));
-            opacity: 0;
-            transform: scale(0);
-            transition: all 0.3s ease;
-            z-index: -1;
           }
         `}
       </style>
@@ -295,20 +282,19 @@ const GooeyNav: React.FC<GooeyNavProps> = ({
         <nav className="flex relative" style={{ transform: 'translate3d(0,0,0.01px)' }}>
           <ul
             ref={navRef}
-            className="flex list-none p-0 m-0 relative z-[3] text-sm font-medium"
+            className="flex list-none p-0 m-0 relative z-[3] text-sm font-medium items-center bg-muted rounded-full"
           >
             {items.map((item, index) => (
               <li
                 key={index}
-                className={`gooey-nav-item rounded-full relative cursor-pointer transition-[background-color_color_box-shadow] duration-300 ease shadow-[0_0_0.5px_1.5px_transparent] text-foreground/60 hover:text-foreground/80
+                className={`gooey-nav-item relative cursor-pointer
                   ${
                   activeIndex === index ? 'active' : ''
                 }`}
               >
                 <Link
                   href={item.href}
-                  onClick={e => handleClick(e, index)}
-                  onKeyDown={e => handleKeyDown(e, index)}
+                  onClick={() => handleClick(index)}
                   className="outline-none py-[0.8em] px-[1em] inline-block"
                 >
                   {item.label}

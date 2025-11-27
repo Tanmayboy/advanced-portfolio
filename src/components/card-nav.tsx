@@ -187,18 +187,16 @@ const CardNav: React.FC<CardNavProps> = ({
             />
           </div>
 
-          <div className="logo-container flex items-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 order-1 md:order-none">
+          <Link href="/" className="logo-container flex items-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 order-1 md:order-none">
             <img src={logo} alt={logoAlt} className="logo h-[28px]" />
-          </div>
+          </Link>
 
-          <Link href="/contact" passHref>
-            <button
-                type="button"
-                className="card-nav-cta-button hidden md:inline-flex border-0 rounded-[calc(0.75rem-0.2rem)] px-4 items-center h-full font-medium cursor-pointer transition-colors duration-300"
-                style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
-            >
-                Get Started
-            </button>
+          <Link
+            href="/contact"
+            className="card-nav-cta-button hidden md:inline-flex border-0 rounded-[calc(0.75rem-0.2rem)] px-4 items-center h-full font-medium cursor-pointer transition-colors duration-300"
+            style={{ backgroundColor: buttonBgColor, color: buttonTextColor }}
+          >
+            Get Started
           </Link>
         </div>
 
@@ -223,7 +221,6 @@ const CardNav: React.FC<CardNavProps> = ({
                   <Link
                     key={`${lnk.label}-${i}`}
                     href={lnk.href}
-                    passHref
                     className="nav-card-link inline-flex items-center gap-[6px] no-underline cursor-pointer transition-opacity duration-300 hover:opacity-75 text-[15px] md:text-[16px]"
                     aria-label={lnk.ariaLabel}
                   >
