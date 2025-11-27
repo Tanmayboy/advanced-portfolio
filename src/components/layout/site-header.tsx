@@ -1,24 +1,24 @@
 
 'use client';
 
-import * as React from 'react';
 import Link from 'next/link';
-import { Menu, Code } from 'lucide-react';
+import { Code, Menu } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import * as React from 'react';
 
 import { mainNav } from '@/lib/data';
-import { cn } from '@/lib/utils';
 import {
   Sheet,
   SheetContent,
-  SheetTrigger,
-  SheetClose,
   SheetTitle,
+  SheetTrigger,
 } from '@/components/ui/sheet';
 import { Button } from '../ui/button';
 import { ThemeToggle } from '../theme-toggle';
-import { useWindowSize } from '@/hooks/use-window-size';
 import GooeyNav from '../gooey-nav';
+import { useWindowSize } from '@/hooks/use-window-size';
+import { cn } from '@/lib/utils';
+import { SheetClose } from '../ui/sheet';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -28,7 +28,7 @@ export function SiteHeader() {
   const activeIndex = mainNav.findIndex((item) => item.href === pathname);
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="fixed top-0 z-50 w-full">
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
@@ -38,11 +38,11 @@ export function SiteHeader() {
         </div>
 
         {isDesktop ? (
-           <div className="flex flex-1 items-center justify-center">
+          <div className="flex flex-1 items-center justify-center">
              <div style={{ height: '60px', position: 'relative' }}>
-                <GooeyNav items={mainNav} initialActiveIndex={activeIndex !== -1 ? activeIndex : 0}/>
-             </div>
-           </div>
+              <GooeyNav items={mainNav} initialActiveIndex={activeIndex !== -1 ? activeIndex : 0} />
+            </div>
+          </div>
         ) : (
           <div className="flex flex-1 items-center justify-end space-x-4">
             <ThemeToggle />
@@ -54,7 +54,7 @@ export function SiteHeader() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left">
-                <SheetTitle className="sr-only">Mobile Navigation Menu</SheetTitle>
+                <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
                 <div className="flex flex-col h-full">
                   <div className="flex items-center border-b pb-4">
                     <Link href="/" className="flex items-center space-x-2">
