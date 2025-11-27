@@ -46,18 +46,18 @@ const ProductCard = ({ product }) => (
   <div className="card">
     <Image src={product.image} alt={product.name} width={300} height={200} />
     <h3>{product.name}</h3>
-    <p>\\${product.price}</p>
+    <p>$` + `{product.price}</p>
     <button>Add to Cart</button>
   </div>
 );
 
 // To use this component:
-// const sampleProduct = { 
-//   image: '/path/to/image.jpg', 
-//   name: 'Cool Gadget', 
-//   price: '49.99' 
-// };
-// <ProductCard product={sampleProduct} />
+const sampleProduct = { 
+  image: '/path/to/image.jpg', 
+  name: 'Cool Gadget', 
+  price: '49.99' 
+};
+<ProductCard product={sampleProduct} />
         `
     },
     {
