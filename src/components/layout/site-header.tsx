@@ -33,13 +33,17 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center">
-        <Link href="/" className="mr-6 flex items-center space-x-2">
-          <Code className="h-6 w-6 text-primary" />
-          <span className="font-bold">CodeCanvas</span>
-        </Link>
-        <div className="hidden md:flex">
+        <div className="flex-1 flex justify-start">
+            <Link href="/" className="flex items-center space-x-2">
+            <Code className="h-6 w-6 text-primary" />
+            <span className="font-bold">CodeCanvas</span>
+            </Link>
+        </div>
+
+        <div className="hidden md:flex flex-1 justify-center">
           <GooeyNav items={navItems} initialActiveIndex={initialActiveIndex > -1 ? initialActiveIndex : 0} />
         </div>
+
         <div className="flex flex-1 items-center justify-end space-x-2">
           <ThemeToggle />
           <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
