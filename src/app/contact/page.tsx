@@ -162,7 +162,7 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-center gap-4">
                     <DiscordIcon className="h-6 w-6 text-primary" />
-                    <a href={aboutData.socials.discord} target="_blank" rel="noreferrer" className="hover:underline">Discord Profile</a>
+                    <a href={aboutData.socials.discord} target="_blank" rel="noreferrer" className="hover:underline">Discord Server</a>
                 </div>
             </div>
         </MotionDiv>

@@ -23,8 +23,8 @@ export const aboutData = {
         github: 'https://github.com',
         linkedin: 'https://linkedin.com',
         email: 'tanmaygoel.business@gmail.com',
-        discord: "https://discord.com/users/479237234423431168",
-        discordWebhookUrl: "YOUR_DISCORD_WEBHOOK_URL"
+        discord: "https://discord.gg/your-server-invite",
+        discordWebhookUrl: "https://discord.com/api/webhooks/1429116143049904128/mmhim0otC44aTZuT32_3BxSE41PXEs-zKvoh2odU8QlFznG6u7rCos33egDOEEnhBRow"
     }
 };
 
@@ -40,7 +40,7 @@ export const projects = [
         githubUrl: '#',
         image: findImage('project-e-commerce'),
         imageHint: 'web application',
-        codeSnippet: "const ProductCard = ({ product }) => ( <div className=\"card\"> <Image src={product.image} alt={product.name} width={300} height={200} /> <h3>{product.name}</h3> <p>${product.price}</p> <button>Add to Cart</button> </div>); const sampleProduct = { image: '/path/to/image.jpg', name: 'Cool Gadget', price: '49.99' }; <ProductCard product={sampleProduct} />"
+        codeSnippet: "const ProductCard = ({ product }) => ( <div class=\"card\"> <Image src={product.image} alt={product.name} width={300} height={200} /> <h3>{product.name}</h3> <p>${product.price}</p> <button>Add to Cart</button> </div>); const sampleProduct = { image: '/path/to/image.jpg', name: 'Cool Gadget', price: '49.99' }; <ProductCard product={sampleProduct} />"
     },
     {
         id: 'project-2',
