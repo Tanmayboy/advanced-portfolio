@@ -15,6 +15,7 @@ import { ReadingProgressBar } from '@/components/reading-progress-bar';
 import { ScrollToTopButton } from '@/components/scroll-to-top-button';
 import { useKonamiCode } from '@/hooks/use-konami-code';
 import { useToast } from '@/hooks/use-toast';
+import { MusicPlayer } from '@/components/music-player';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -68,6 +69,7 @@ export default function RootLayout({
           </div>
           <Toaster />
           <ScrollToTopButton />
+          <MusicPlayer />
         </ThemeProvider>
       </body>
     </html>

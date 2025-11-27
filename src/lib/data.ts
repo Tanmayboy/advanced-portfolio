@@ -24,11 +24,31 @@ export const aboutData = {
         linkedin: 'https://linkedin.com',
         email: 'tanmaygoel.business@gmail.com',
         discord: "https://discord.gg/your-server-invite",
-        discordWebhookUrl: "https://discord.com/api/webhooks/1429116143049904128/mmhim0otC44aTZuT32_3BxSE41PXEs-zKvoh2odU8QlFznG6u7rCos33egDOEEnhBRow"
+        discordWebhookUrl: "YOUR_DISCORD_WEBHOOK_URL"
     }
 };
 
 const findImage = (id: string) => PlaceHolderImages.find(img => img.id === id)?.imageUrl || 'https://picsum.photos/seed/placeholder/600/400';
+
+const buildCodeSnippet = () => {
+    const componentName = 'ProductCard';
+    const props = '{ product }';
+    const sampleProduct = "const sampleProduct = { image: '/path/to/image.jpg', name: 'Cool Gadget', price: '49.99' };";
+    const componentCall = `<${componentName} product={sampleProduct} />`;
+  
+    return `const ${componentName} = (${props}) => (
+    <div className="card">
+      <Image src={product.image} alt={product.name} width={300} height={200} />
+      <h3>{product.name}</h3>
+      <p>&#36;{product.price}</p>
+      <button>Add to Cart</button>
+    </div>
+  );
+  
+  ${sampleProduct}
+  ${componentCall}
+  `;
+  };
 
 export const projects = [
     {
@@ -40,7 +60,7 @@ export const projects = [
         githubUrl: '#',
         image: findImage('project-e-commerce'),
         imageHint: 'web application',
-        codeSnippet: "const ProductCard = ({ product }) => ( <div class=\"card\"> <Image src={product.image} alt={product.name} width={300} height={200} /> <h3>{product.name}</h3> <p>${product.price}</p> <button>Add to Cart</button> </div>); const sampleProduct = { image: '/path/to/image.jpg', name: 'Cool Gadget', price: '49.99' }; <ProductCard product={sampleProduct} />"
+        codeSnippet: buildCodeSnippet()
     },
     {
         id: 'project-2',
@@ -131,4 +151,25 @@ export const skills: SkillCategory[] = [
             { name: 'Figma', icon: Wrench },
         ]
     }
+];
+
+export const songs = [
+    {
+      title: "Ambient Gold",
+      artist: "A.I. Artist",
+      src: "/music/ambient-gold.mp3",
+      artwork: "https://picsum.photos/seed/ag/400/400",
+    },
+    {
+      title: "Future Retro",
+      artist: "A.I. Artist",
+      src: "/music/future-retro.mp3",
+      artwork: "https://picsum.photos/seed/fr/400/400",
+    },
+    {
+        title: "Lofi Dreams",
+        artist: "A.I. Artist",
+        src: "/music/lofi-dreams.mp3",
+        artwork: "https://picsum.photos/seed/ld/400/400",
+    },
 ];
